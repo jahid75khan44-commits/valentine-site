@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            background-color: #fbe4ef;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        img {
+            width: 180px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #444;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: relative; /* Context for absolute button */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute; /* Allows it to fly around the whole screen */
+            left: 120px; /* Initial starting position */
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #celebration h1 {
+            color: #ff4d6d;
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quizContainer">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJieHhzZzRreXp6bm92bm56bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3ohzdIuqJoo8QdKfe0/giphy.gif" alt="Cute character">
+        
+        <h1><b>Aaruu Darling </b>Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="celebration">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJieHhzZzRreXp6bm92bm56bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Celebration">
+        <h1>YAY! ❤️</h1>
+        <p>You made the right choice!</p>
+        <p>You are very smart darling you are my kuchu puchu</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const quizContainer = document.getElementById('quizContainer');
+        const celebration = document.getElementById('celebration');
+
+        // Logic for the Runaway "No" Button
+        const moveButton = () => {
+            // Calculate random coordinates
+            // (Window width minus button width to keep it on screen)
+            const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+            const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+
+            noBtn.style.position = 'fixed'; // Swaps to fixed so it moves relative to screen
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        // Triggers the move when mouse gets close (mouseenter)
+        noBtn.addEventListener('mouseenter', moveButton);
+        
+        // Also works for mobile/touch screens
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Click "Yes" to show celebration
+        yesBtn.addEventListener('click', () => {
+            quizContainer.classList.add('hidden');
+            celebration.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
